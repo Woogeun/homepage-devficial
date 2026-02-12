@@ -71,9 +71,15 @@ export default function HeroCarousel() {
               <p className="text-sm font-medium uppercase tracking-widest text-white/90">
                 Welcome
               </p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl drop-shadow-sm">
-                {slide.title}
-              </h1>
+              {i === 0 ? (
+                <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl drop-shadow-sm">
+                  {slide.title}
+                </h1>
+              ) : (
+                <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl drop-shadow-sm">
+                  {slide.title}
+                </h2>
+              )}
               <p className="mt-2 text-lg text-white/90 sm:text-xl">
                 {slide.subtitle}
               </p>

@@ -1,4 +1,17 @@
+import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: "오시는 길",
+  description: `${siteConfig.companyName} 위치 안내. 주소: ${siteConfig.address}. ${siteConfig.transitInfo}`,
+  openGraph: {
+    title: `오시는 길 | ${siteConfig.companyName}`,
+    url: `${siteConfig.siteUrl}/location`,
+  },
+  alternates: {
+    canonical: `${siteConfig.siteUrl}/location`,
+  },
+};
 
 export default function LocationPage() {
   return (

@@ -1,6 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import HeroCarousel from "./components/HeroCarousel";
 import ScrollReveal from "./components/ScrollReveal";
+import { siteConfig } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: "소개 & 서비스",
+  description: `${siteConfig.companyName} - ${siteConfig.description} 회사 소개, 맞춤 솔루션, 기술 구축, 장기 파트너십.`,
+  openGraph: {
+    title: `${siteConfig.companyName} | 소개 & 서비스`,
+    description: siteConfig.description,
+    url: siteConfig.siteUrl,
+  },
+};
 
 const services = [
   {

@@ -15,10 +15,85 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const defaultTitle = `${siteConfig.companyName} | 소개 & 문의`;
+const defaultDescription = `회사 소개, 주요 서비스, 문의하기, 오시는 길. ${siteConfig.description}`;
+
 export const metadata: Metadata = {
-  title: `${siteConfig.companyName} | 소개 & 문의`,
-  description: `회사 소개, 주요 서비스, 문의하기, 오시는 길. ${siteConfig.description}`,
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: {
+    default: defaultTitle,
+    template: `%s | ${siteConfig.companyName}`,
+  },
+  description: defaultDescription,
+  keywords: siteConfig.keywords,
+  authors: [{ name: siteConfig.companyName, url: siteConfig.siteUrl }],
+  creator: siteConfig.companyName,
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    url: siteConfig.siteUrl,
+    siteName: siteConfig.companyName,
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.companyName,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  alternates: {
+    canonical: siteConfig.siteUrl,
+  },
+  verification: {
+    // Google Search Console 등 검증 시 추가: google: "검증코드",
+    // naver: "검증코드",
+  },
 };
+
+function OrganizationJsonLd() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.companyName,
+    description: siteConfig.description,
+    url: siteConfig.siteUrl,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.address,
+      addressLocality: "서울",
+      addressRegion: "KR",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      url: `${siteConfig.siteUrl}/contact`,
+      areaServed: "KR",
+      availableLanguage: "Korean",
+    },
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
 
 export default function RootLayout({
   children,
@@ -30,8 +105,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}
       >
+        <OrganizationJsonLd />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1" id="main-content">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
