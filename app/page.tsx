@@ -1,65 +1,103 @@
-import Image from "next/image";
+import Link from "next/link";
+import HeroCarousel from "./components/HeroCarousel";
+import ScrollReveal from "./components/ScrollReveal";
+
+const services = [
+  {
+    title: "맞춤 솔루션",
+    description: "고객 니즈에 맞춘 솔루션과 전문 컨설팅으로 비즈니스 성장을 지원합니다.",
+    icon: "🎯",
+  },
+  {
+    title: "기술 구축",
+    description: "검증된 기술과 방법론으로 안정적이고 확장 가능한 시스템을 제공합니다.",
+    icon: "⚡",
+  },
+  {
+    title: "장기 파트너십",
+    description: "지속적인 유지보수와 개선으로 오랜 신뢰 관계를 이어갑니다.",
+    icon: "🤝",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div>
+      {/* Hero: 3장 이미지 캐러셀 */}
+      <HeroCarousel />
+
+      {/* 회사 소개 */}
+      <ScrollReveal>
+        <section className="border-t border-[var(--card-border)] bg-[var(--card)] px-4 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-[var(--accent)]">
+              About Us
+            </h2>
+            <h3 className="mt-2 text-3xl font-bold text-[var(--foreground)] sm:text-4xl">
+              회사 소개
+            </h3>
+            <p className="mt-6 text-lg leading-relaxed text-[var(--text-muted)]">
+              저희는 고객의 비즈니스 가치를 높이는 데 앞장서고 있습니다.
+              검증된 역량과 신뢰할 수 있는 파트너십으로 다양한 산업 분야에서
+              성과를 만들어 왔으며, 앞으로도 고객과 함께 성장하겠습니다.
+            </p>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* 주요 서비스 */}
+      <ScrollReveal delay={0}>
+        <section className="px-4 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-[var(--accent)]">
+              Services
+            </h2>
+            <h3 className="mt-2 text-center text-3xl font-bold text-[var(--foreground)] sm:text-4xl">
+              주요 서비스 · 사업 영역
+            </h3>
+            <p className="mx-auto mt-4 max-w-2xl text-center text-[var(--text-muted)]">
+              고객 니즈에 맞춘 세 가지 핵심 영역을 제공합니다.
+            </p>
+            <div className="mt-14 grid gap-6 sm:grid-cols-3">
+              {services.map((item, i) => (
+                <ScrollReveal key={i} delay={i * 80}>
+                  <article
+                    className="rounded-[var(--radius-xl)] border border-[var(--card-border)] bg-[var(--card)] p-8 shadow-[var(--shadow-soft)] transition-all duration-200 hover:shadow-[var(--shadow-card)] hover:border-[var(--accent)]/20"
+                  >
+                    <div className="text-3xl">{item.icon}</div>
+                    <h4 className="mt-5 text-xl font-semibold text-[var(--foreground)]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-3 text-[var(--text-muted)] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </article>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* CTA */}
+      <ScrollReveal>
+        <section className="border-t border-[var(--card-border)] bg-[var(--accent-soft)]/50 px-4 py-20 sm:px-6 sm:py-24">
+          <div className="mx-auto max-w-3xl rounded-[var(--radius-xl)] border border-[var(--accent)]/10 bg-[var(--card)] p-10 text-center shadow-[var(--shadow-soft)]">
+            <h2 className="text-2xl font-bold text-[var(--foreground)] sm:text-3xl">
+              궁금한 점이 있으신가요?
+            </h2>
+            <p className="mt-3 text-[var(--text-muted)]">
+              편하게 문의해 주시면 빠르게 답변드리겠습니다.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex items-center justify-center rounded-[var(--radius-pill)] bg-[var(--accent)] px-8 py-3.5 text-base font-medium text-white transition-all duration-200 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+              문의하기
+            </Link>
+          </div>
+        </section>
+      </ScrollReveal>
     </div>
   );
 }

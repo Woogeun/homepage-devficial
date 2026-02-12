@@ -1,0 +1,18 @@
+// Prisma schema - SQLite (dev.db)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  contact   String?  // 연락처 (이메일 외 전화 등)
+  message   String
+  createdAt DateTime @default(now())
+}

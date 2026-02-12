@@ -16,6 +16,13 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+### 관리자 페이지 (문의 관리)
+
+- 경로: `/admin`
+- 접수된 문의를 조회·삭제할 수 있습니다.
+- 환경 변수 `ADMIN_PASSWORD`를 설정한 뒤, 해당 비밀번호로 로그인하면 이용할 수 있습니다.
+- `.env` 파일에 예: `ADMIN_PASSWORD=원하는비밀번호` 추가
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
